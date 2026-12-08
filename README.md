@@ -7,7 +7,6 @@ Alur otomatis dari form web sampai laporan mingguan: data calon pelanggan dirapi
 ## Demo
 
 - Video demo: https://drive.google.com/file/d/1KfuqS1Rb30iyl70Lbr7liOfE6I9-h-Od/view?usp=sharing
-- Screenshot: lihat folder `screenshots/`
 
 ## Masalah yang diselesaikan
 
