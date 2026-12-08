@@ -1,0 +1,52 @@
+{
+  "name": "CRM 03 - Notif Error",
+  "nodes": [
+    {
+      "id": "node-23",
+      "name": "Saat Error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "node-24",
+      "name": "Notif Error",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "chatId": "ISI_CHAT_ID",
+        "text": "=⚠️ Workflow gagal: {{ $json.workflow.name }}\nNode: {{ $json.execution?.lastNodeExecuted || '-' }}\nCek menu Executions di n8n.",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Saat Error": {
+      "main": [
+        [
+          {
+            "node": "Notif Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Jakarta"
+  },
+  "active": false
+}
